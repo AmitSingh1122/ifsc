@@ -1,0 +1,6 @@
+{
+  "name": "IFSC Code Finder",
+  "description": "Find, search, and verify Indian Financial System Codes (IFSC) for all major Indian banks, with live detail lookup and an interactive AI search assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

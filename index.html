@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, "fetch");
+          if (desc && desc.configurable && desc.get && !desc.set) {
+            var currentFetch = window.fetch;
+            Object.defineProperty(window, "fetch", {
+              configurable: true,
+              enumerable: desc.enumerable,
+              get: function () {
+                return currentFetch;
+              },
+              set: function (val) {
+                if (typeof val === "function") {
+                  currentFetch = val;
+                }
+              },
+            });
+          }
+        } catch (_) {}
+        window.addEventListener(
+          "error",
+          function (event) {
+            if (
+              event &&
+              typeof event.filename === "string" &&
+              event.filename.indexOf("chrome-extension://") === 0 &&
+              typeof event.message === "string" &&
+              event.message.indexOf("Cannot set property fetch") !== -1
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>IFSC Code Finder</title>
+    <meta
+      name="description"
+      content="Find, search, and verify Indian Financial System Codes (IFSC) for all major Indian banks, with live detail lookup and an interactive AI search assistant."
+    />
+    <meta property="og:title" content="IFSC Code Finder" />
+    <meta
+      property="og:description"
+      content="Find, search, and verify Indian Financial System Codes (IFSC) for all major Indian banks, with live detail lookup and an interactive AI search assistant."
+    />
+    <meta name="google-adsense-account" content="ca-pub-1230343070159755">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1230343070159755"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

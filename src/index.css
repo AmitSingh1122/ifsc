@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --vaxmor-canvas: #f5f7fa;
+  --vaxmor-surface: #ebeff5;
+  --vaxmor-elevated: #ffffff;
+  --vaxmor-border: #d8dee8;
+  --vaxmor-border-subtle: #e6ecf7;
+  --vaxmor-navy: #0b1526;
+  --vaxmor-navy-dark: #060d19;
+  --vaxmor-navy-soft: #26334a;
+  --vaxmor-muted: #5a6475;
+  --vaxmor-blue: #1e4fd6;
+  --vaxmor-blue-dark: #163ba3;
+  --vaxmor-success: #157a55;
+  --vaxmor-error: #c2271f;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--vaxmor-canvas);
+  color: var(--vaxmor-navy);
+}
+
+body {
+  background-color: var(--vaxmor-canvas);
+  color: var(--vaxmor-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
